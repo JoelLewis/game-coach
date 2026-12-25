@@ -23,9 +23,23 @@ const json = (body: unknown, status = 200): Response =>
     headers: { "content-type": "application/json" },
   });
 
-const isAuthorized = (request: Request, env: Env): boolean =>
-  env.BENCH_TOKEN.length > 0 &&
-  request.headers.get("authorization") === `Bearer ${env.BENCH_TOKEN}`;
+const encoder = new TextEncoder();
+
+// Compare SHA-256 digests with timingSafeEqual so neither the token's contents nor its length
+// leak through response timing.
+const constantTimeEqual = async (a: string, b: string): Promise<boolean> => {
+  const [digestA, digestB] = await Promise.all([
+    crypto.subtle.digest("SHA-256", encoder.encode(a)),
+    crypto.subtle.digest("SHA-256", encoder.encode(b)),
+  ]);
+  return crypto.subtle.timingSafeEqual(digestA, digestB);
+};
+
+const isAuthorized = async (request: Request, env: Env): Promise<boolean> => {
+  if (env.BENCH_TOKEN.length === 0) return false;
+  const header = request.headers.get("authorization") ?? "";
+  return constantTimeEqual(header, `Bearer ${env.BENCH_TOKEN}`);
+};
 
 const parseVariant = (value: string | null): TemplateVariant =>
   value === "narrow" ? "narrow" : "full";
@@ -94,7 +108,7 @@ export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
     if (url.pathname !== "/run" && url.pathname !== "/judge") return json({ error: "not_found" }, 404);
-    if (!isAuthorized(request, env)) return json({ error: "unauthorized" }, 401);
+    if (!(await isAuthorized(request, env))) return json({ error: "unauthorized" }, 401);
     if (url.pathname === "/judge") return judgeOne(request, env);
 
     const variant = parseVariant(url.searchParams.get("templates"));
