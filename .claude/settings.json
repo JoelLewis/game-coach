@@ -1,0 +1,5 @@
+{
+  "permissions": {
+    "deny": ["Read(./.dev.vars)", "Read(./apps/*/.dev.vars)"]
+  }
+}
