@@ -9,3 +9,13 @@ allowBuilds:
   workerd: true
   # Its postinstall only symlinks the full 94 MB build; we copy the lite builds from bin/ ourselves.
   stockfish: false
+# Patched floors for transitives whose parents lag (pnpm audit, 2026-12).
+overrides:
+  devalue: ">=5.9.3"
+  undici: ">=7.30.1"
+  ws: ">=8.23.0"
+  zod@>=4 <5: ">=4.6.6"
+  sharp@<0.36: ">=0.35.5"
+  parse5@>=7 <8: ">=8.1.1"
+  source-map-js: ">=1.2.2"
+  tinypool: ">=2.1.2"

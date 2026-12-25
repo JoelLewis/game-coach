@@ -16,7 +16,7 @@
   "dependencies": {
     "@game-coach/contracts": "workspace:*",
     "@lichess-org/chessground": "^9.1.1",
-    "svelte": "^5.57.0"
+    "svelte": "^5.57.1"
   },
   "devDependencies": {
     "@sveltejs/vite-plugin-svelte": "^7.3.0",
@@ -25,7 +25,7 @@
     "jsdom": "^26.1.0",
     "svelte-check": "^4.7.6",
     "typescript": "^5.7.0",
-    "vite": "^8.0.0",
-    "vitest": "^3.2.0"
+    "vite": "^8.4.6",
+    "vitest": "^4.1.0"
   }
 }

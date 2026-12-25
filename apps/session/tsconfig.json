@@ -1,7 +1,7 @@
 {
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
-    "types": ["@cloudflare/vitest-pool-workers"],
+    "types": ["@cloudflare/vitest-plugin/types"],
     "allowImportingTsExtensions": true
   },
   "include": ["worker-configuration.d.ts", "src/**/*.ts", "test/**/*.ts"]
