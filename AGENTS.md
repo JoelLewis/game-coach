@@ -45,4 +45,6 @@ pnpm typecheck          # all workspaces
 pnpm test               # all workspaces
 cargo test              # Rust
 pnpm spike:bench        # M0 probe; needs SPIKE_URL and BENCH_TOKEN
+pnpm --filter @game-coach/web build   # vite build (web); deploy scripts exist per app, run only on request
+cargo fmt --all -- --check && cargo clippy --workspace --all-targets -- -D warnings   # CI Rust gates
 ```
