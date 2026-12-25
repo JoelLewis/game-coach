@@ -13,7 +13,7 @@ crate-type = ["cdylib", "rlib"]
 workspace = true
 
 [dependencies]
-shakmaty = "0.27"
+shakmaty = "0.30"
 serde = { version = "1", features = ["derive"] }
 thiserror = "2"
 
