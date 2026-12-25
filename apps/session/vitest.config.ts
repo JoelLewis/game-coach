@@ -1,12 +1,30 @@
 import path from "node:path";
-import { defineWorkersConfig, readD1Migrations } from "@cloudflare/vitest-pool-workers/config";
-import { configDefaults } from "vitest/config";
+import { cloudflareTest, readD1Migrations } from "@cloudflare/vitest-plugin";
+import { configDefaults, defineConfig } from "vitest/config";
 
-export default defineWorkersConfig(async () => {
+export default defineConfig(async () => {
   const migrationsPath = path.join(import.meta.dirname, "..", "..", "db", "migrations");
   const migrations = await readD1Migrations(migrationsPath);
 
   return {
+    plugins: [
+      cloudflareTest({
+        wrangler: { configPath: "./wrangler.jsonc" },
+        // The AI binding in wrangler.jsonc is remote-only, so by default the pool opens a remote
+        // proxy session, which needs a Cloudflare login (CI has none). Tests use the fixture
+        // transport and never call Workers AI, so keep every binding local.
+        remoteBindings: false,
+        miniflare: {
+          bindings: {
+            // Test-only binding so the setup file can apply `db/migrations` to the test D1.
+            TEST_MIGRATIONS: migrations,
+            // wrangler.jsonc declares this as a secret (set via `wrangler secret put` in
+            // production); tests supply a fixed value instead of reading `.dev.vars`.
+            SESSION_SECRET: "test-session-secret-at-least-32-bytes-long",
+          },
+        },
+      }),
+    ],
     test: {
       // test/game-session-shadow.test.ts needs JEV_MODE="shadow" and
       // test/game-session-shadow-workers-ai-interlock.test.ts needs JEV_MODE="shadow" +
@@ -20,24 +38,6 @@ export default defineWorkersConfig(async () => {
         "test/game-session-shadow-workers-ai-interlock.test.ts",
       ],
       setupFiles: ["./test/apply-migrations.ts"],
-      poolOptions: {
-        workers: {
-          wrangler: { configPath: "./wrangler.jsonc" },
-          // The AI binding in wrangler.jsonc is remote-only, so by default the pool opens a remote
-          // proxy session, which needs a Cloudflare login (CI has none). Tests use the fixture
-          // transport and never call Workers AI, so keep every binding local.
-          remoteBindings: false,
-          miniflare: {
-            bindings: {
-              // Test-only binding so the setup file can apply `db/migrations` to the test D1.
-              TEST_MIGRATIONS: migrations,
-              // wrangler.jsonc declares this as a secret (set via `wrangler secret put` in
-              // production); tests supply a fixed value instead of reading `.dev.vars`.
-              SESSION_SECRET: "test-session-secret-at-least-32-bytes-long",
-            },
-          },
-        },
-      },
     },
   };
 });
