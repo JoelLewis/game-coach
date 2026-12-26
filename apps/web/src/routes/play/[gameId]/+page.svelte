@@ -7,16 +7,16 @@
 	import type { Severity } from '@game-coach/ui-study/components/severity.ts';
 	import type { CoachMode } from '@game-coach/contracts/decision';
 	import type { CoachEvent } from '@game-coach/contracts/ws-protocol';
-	import { createGameSocket } from '$lib/play/game-socket.svelte';
+	import { createGameSocket } from '../../../lib/play/game-socket.svelte.ts';
 	import {
 		createGameController,
 		toOpponentLevel,
 		type ResumeFrom,
 		type Side
-	} from '$lib/play/game-controller.svelte';
-	import QuietIndicator from '$lib/play/QuietIndicator.svelte';
-	import CoachCard from '$lib/play/CoachCard.svelte';
-	import CoachControls from '$lib/play/CoachControls.svelte';
+	} from '../../../lib/play/game-controller.svelte.ts';
+	import QuietIndicator from '#lib/play/QuietIndicator.svelte';
+	import CoachCard from '#lib/play/CoachCard.svelte';
+	import CoachControls from '#lib/play/CoachControls.svelte';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();

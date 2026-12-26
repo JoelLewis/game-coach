@@ -18,8 +18,8 @@ importers:
   .:
     devDependencies:
       typescript:
-        specifier: ^5.7.0
-        version: 5.9.3
+        specifier: ^6.0.3
+        version: 6.0.3
 
   apps/session:
     dependencies:
@@ -37,14 +37,14 @@ importers:
         version: link:../../packages/templates-chess
       valibot:
         specifier: ^1.6.0
-        version: 1.6.0(typescript@5.9.3)
+        version: 1.6.0(typescript@6.0.3)
     devDependencies:
       '@cloudflare/vitest-plugin':
         specifier: ^1.13.2
         version: 1.13.2(@types/node@26.6.12)(vitest@5.1.2(@types/node@26.6.12)(jsdom@31.3.0)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)))
       typescript:
-        specifier: ^5.7.0
-        version: 5.9.3
+        specifier: ^6.0.3
+        version: 6.0.3
       vitest:
         specifier: ^5.1.2
         version: 5.1.2(@types/node@26.6.12)(jsdom@31.3.0)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0))
@@ -58,8 +58,8 @@ importers:
         specifier: ^22.20.8
         version: 22.20.8
       typescript:
-        specifier: ^5.7.0
-        version: 5.9.3
+        specifier: ^6.0.3
+        version: 6.0.3
       wrangler:
         specifier: ^4.177.0
         version: 4.177.0(@types/node@22.20.8)(vitest@5.1.2(@types/node@22.20.8)(jsdom@31.3.0)(vite@8.4.6(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)))
@@ -89,11 +89,11 @@ importers:
         specifier: ^1.66.1
         version: 1.66.1
       '@sveltejs/adapter-cloudflare':
-        specifier: ^7.2.10
-        version: 7.2.10(@sveltejs/kit@2.70.4(@sveltejs/vite-plugin-svelte@7.4.0(svelte@5.63.0)(vite@8.4.6(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)))(svelte@5.63.0)(typescript@6.0.3)(vite@8.4.6(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)))(wrangler@4.177.0(@types/node@22.20.8)(vitest@5.1.2(@types/node@22.20.8)(jsdom@31.3.0)(vite@8.4.6(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0))))
+        specifier: ^10.1.0
+        version: 10.1.0(@sveltejs/kit@3.7.0(@sveltejs/vite-plugin-svelte@7.4.0(svelte@5.63.0)(vite@8.4.6(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)))(svelte@5.63.0)(typescript@6.0.3)(vite@8.4.6(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)))(@types/node@22.20.8)(vite@8.4.6(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0))(vitest@5.1.2(@types/node@22.20.8)(jsdom@31.3.0)(vite@8.4.6(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)))(workerd@1.20261217.1)
       '@sveltejs/kit':
-        specifier: ^2.70.4
-        version: 2.70.4(@sveltejs/vite-plugin-svelte@7.4.0(svelte@5.63.0)(vite@8.4.6(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)))(svelte@5.63.0)(typescript@6.0.3)(vite@8.4.6(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0))
+        specifier: ^3.7.0
+        version: 3.7.0(@sveltejs/vite-plugin-svelte@7.4.0(svelte@5.63.0)(vite@8.4.6(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)))(svelte@5.63.0)(typescript@6.0.3)(vite@8.4.6(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0))
       '@sveltejs/vite-plugin-svelte':
         specifier: ^7.4.0
         version: 7.4.0(svelte@5.63.0)(vite@8.4.6(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0))
@@ -106,6 +106,9 @@ importers:
       '@types/node':
         specifier: ^22.20.8
         version: 22.20.8
+      cf:
+        specifier: ^1.4.0
+        version: 1.4.0(@types/node@22.20.8)
       jsdom:
         specifier: ^31.3.0
         version: 31.3.0
@@ -127,9 +130,6 @@ importers:
       vitest:
         specifier: ^5.1.2
         version: 5.1.2(@types/node@22.20.8)(jsdom@31.3.0)(vite@8.4.6(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0))
-      wrangler:
-        specifier: ^4.177.0
-        version: 4.177.0(@types/node@22.20.8)(vitest@5.1.2(@types/node@22.20.8)(jsdom@31.3.0)(vite@8.4.6(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)))
 
   crates/chess-core:
     dependencies:
@@ -138,14 +138,14 @@ importers:
         version: link:../../packages/contracts
       valibot:
         specifier: ^1.6.0
-        version: 1.6.0(typescript@5.9.3)
+        version: 1.6.0(typescript@6.0.3)
     devDependencies:
       '@types/node':
         specifier: ^22.20.8
         version: 22.20.8
       typescript:
-        specifier: ^5.7.0
-        version: 5.9.3
+        specifier: ^6.0.3
+        version: 6.0.3
       vitest:
         specifier: ^5.1.2
         version: 5.1.2(@types/node@22.20.8)(jsdom@31.3.0)(vite@8.4.6(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0))
@@ -157,14 +157,14 @@ importers:
         version: link:../contracts
       valibot:
         specifier: ^1.6.0
-        version: 1.6.0(typescript@5.9.3)
+        version: 1.6.0(typescript@6.0.3)
     devDependencies:
       '@types/node':
         specifier: ^22.20.8
         version: 22.20.8
       typescript:
-        specifier: ^5.7.0
-        version: 5.9.3
+        specifier: ^6.0.3
+        version: 6.0.3
       vitest:
         specifier: ^5.1.2
         version: 5.1.2(@types/node@22.20.8)(jsdom@31.3.0)(vite@8.4.6(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0))
@@ -176,14 +176,14 @@ importers:
         version: link:../contracts
       valibot:
         specifier: ^1.6.0
-        version: 1.6.0(typescript@5.9.3)
+        version: 1.6.0(typescript@6.0.3)
     devDependencies:
       '@types/node':
         specifier: ^22.20.8
         version: 22.20.8
       typescript:
-        specifier: ^5.7.0
-        version: 5.9.3
+        specifier: ^6.0.3
+        version: 6.0.3
       vitest:
         specifier: ^5.1.2
         version: 5.1.2(@types/node@22.20.8)(jsdom@31.3.0)(vite@8.4.6(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0))
@@ -192,14 +192,14 @@ importers:
     dependencies:
       valibot:
         specifier: ^1.6.0
-        version: 1.6.0(typescript@5.9.3)
+        version: 1.6.0(typescript@6.0.3)
     devDependencies:
       '@types/node':
         specifier: ^22.20.8
         version: 22.20.8
       typescript:
-        specifier: ^5.7.0
-        version: 5.9.3
+        specifier: ^6.0.3
+        version: 6.0.3
       vitest:
         specifier: ^5.1.2
         version: 5.1.2(@types/node@22.20.8)(jsdom@31.3.0)(vite@8.4.6(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0))
@@ -211,14 +211,14 @@ importers:
         version: link:../contracts
       valibot:
         specifier: ^1.6.0
-        version: 1.6.0(typescript@5.9.3)
+        version: 1.6.0(typescript@6.0.3)
     devDependencies:
       '@types/node':
         specifier: ^22.20.8
         version: 22.20.8
       typescript:
-        specifier: ^5.7.0
-        version: 5.9.3
+        specifier: ^6.0.3
+        version: 6.0.3
       vitest:
         specifier: ^5.1.2
         version: 5.1.2(@types/node@22.20.8)(jsdom@31.3.0)(vite@8.4.6(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0))
@@ -230,14 +230,14 @@ importers:
         version: link:../contracts
       valibot:
         specifier: ^1.6.0
-        version: 1.6.0(typescript@5.9.3)
+        version: 1.6.0(typescript@6.0.3)
     devDependencies:
       '@types/node':
         specifier: ^22.20.8
         version: 22.20.8
       typescript:
-        specifier: ^5.7.0
-        version: 5.9.3
+        specifier: ^6.0.3
+        version: 6.0.3
       vitest:
         specifier: ^5.1.2
         version: 5.1.2(@types/node@22.20.8)(jsdom@31.3.0)(vite@8.4.6(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0))
@@ -268,10 +268,10 @@ importers:
         version: 31.3.0
       svelte-check:
         specifier: ^4.8.2
-        version: 4.8.2(picomatch@4.0.7)(svelte@5.63.0)(typescript@5.9.3)
+        version: 4.8.2(picomatch@4.0.7)(svelte@5.63.0)(typescript@6.0.3)
       typescript:
-        specifier: ^5.7.0
-        version: 5.9.3
+        specifier: ^6.0.3
+        version: 6.0.3
       vite:
         specifier: ^8.4.6
         version: 8.4.6(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)
@@ -304,7 +304,7 @@ importers:
         version: 5.63.0
       valibot:
         specifier: ^1.6.0
-        version: 1.6.0(typescript@5.9.3)
+        version: 1.6.0(typescript@6.0.3)
     devDependencies:
       '@sveltejs/vite-plugin-svelte':
         specifier: ^7.4.0
@@ -320,10 +320,10 @@ importers:
         version: 31.3.0
       svelte-check:
         specifier: ^4.8.2
-        version: 4.8.2(picomatch@4.0.7)(svelte@5.63.0)(typescript@5.9.3)
+        version: 4.8.2(picomatch@4.0.7)(svelte@5.63.0)(typescript@6.0.3)
       typescript:
-        specifier: ^5.7.0
-        version: 5.9.3
+        specifier: ^6.0.3
+        version: 6.0.3
       vite:
         specifier: ^8.4.6
         version: 8.4.6(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)
@@ -345,9 +345,18 @@ packages:
     resolution: {integrity: sha512-Nq8OhGWiZIZGV6hLHoyAKLLcJihP/xFeBMGJoUrxTX2psI8dCifzLhZISFb+VWS3wFMRDmCGw5R+dOySCqPLhw==}
     engines: {node: '>=6.9.0'}
 
+  '@cloudflare/build-output-utils@1.0.5':
+    resolution: {integrity: sha512-S6U7ySLsQqHHoPkliyd97G1JSzdklSb5WXzjmXkJhhAQWRbdLMBWvWI08Kt6Xk245HZ/MPqXWcYKPpEEFFt69A==}
+
+  '@cloudflare/config@1.3.1':
+    resolution: {integrity: sha512-XuJYzezQmH6S7mE5kEzvdFmoya2kvHTfn7PdAus2vu2ff8UuBVR3Hih3WYxwcsbkhg+gFlyOITcF/5dxN5LmBw==}
+
   '@cloudflare/kv-asset-handler@0.5.1':
     resolution: {integrity: sha512-48OysfSW3MkQY1XjkhkpPkgrEkOvgfoyHzA2eyX5wpzFpijC02uWigv3hkNdJdT3C7ybW/U17yYHXeR68pLeww==}
     engines: {node: '>=22.0.0'}
+
+  '@cloudflare/runtime-types@1.0.8':
+    resolution: {integrity: sha512-wrnb8s99VlYKGFmdgxECQaHuYFRAf+jOQyCskBUrfRleSZ/VEv27DZwu94wSFhwFqPVSKLs2kxvMA/AKKZG5vQ==}
 
   '@cloudflare/unenv-preset@2.16.2':
     resolution: {integrity: sha512-JBP1+Z7ZSNG/d4mRP+y8VC5dka3tZVMLEZRvS+rzQ4DGV1EoxRFQckcJTTkXbHSQiTj0DtNI01Zwb/V2fX0mvQ==}
@@ -357,6 +366,11 @@ packages:
     peerDependenciesMeta:
       workerd:
         optional: true
+
+  '@cloudflare/vite-plugin@2.2.3':
+    resolution: {integrity: sha512-Xys51p6qK30VVwFZXKW5mr0VTYUvWfpsFJ4sOn5VuzULRAWP1MubExcJAUj1s5UDi5duPaFOpvSOTBokqUvKeQ==}
+    peerDependencies:
+      vite: ^7.0.0 || ^8.0.0
 
   '@cloudflare/vitest-plugin@1.13.2':
     resolution: {integrity: sha512-KqqFGO0sIscQwqq+IB41zoTu1j2GRAu+8+kl1dSTUQ9kmiTbyQGCre7wsf0eQkAdlY5aZu1mH72ixM448/Giyw==}
@@ -392,9 +406,6 @@ packages:
     engines: {node: '>=16'}
     cpu: [x64]
     os: [win32]
-
-  '@cloudflare/workers-types@4.20260702.1':
-    resolution: {integrity: sha512-mOhf5TUEB1m2vPrxtqoIGfz0fUC9xyxRDx5gWHy5s+OCo6dcV+g7wI1R7gYCMFohhqF/2y2xeKVwMwCJjfn/WA==}
 
   '@cloudflare/workers-types@5.20261217.1':
     resolution: {integrity: sha512-0Mav2trcrOoKasQhMZ23WjvmwMMRGfM2obbKsn24dWEq6i/75pZHy/4qNLkqrPQZjNG1N02o3zZokwbw74Zdqg==}
@@ -904,22 +915,21 @@ packages:
     peerDependencies:
       acorn: ^8.9.0
 
-  '@sveltejs/adapter-cloudflare@7.2.10':
-    resolution: {integrity: sha512-UtWtiuP/UYIInyXGWJrsntYQq76lr/b0QGPCJwvKNMuVqhZ+12TXUMKnJOEiHerf0+qABuDml1uuEiOHZU4OaA==}
+  '@sveltejs/adapter-cloudflare@10.1.0':
+    resolution: {integrity: sha512-qm/O6QcdGylEIsLZ/+knQRyJJxakcTkTvOvmb1zwV5j+exc9IFaF4m3CZypSFfdNyA1TR9hJ3wdSmHEVUf/A3A==}
     peerDependencies:
-      '@sveltejs/kit': ^2.0.0
-      wrangler: ^4.0.0
+      '@sveltejs/kit': ^3.4.0
 
-  '@sveltejs/kit@2.70.4':
-    resolution: {integrity: sha512-IDfRnmSXgtlmv5Q+KyvP1HGr2XUvZooo0yBwzTnJA7CBbczy+sSMHXubfbcI9gz4EKksRSyYx44y/eCcf/B+rg==}
-    engines: {node: '>=18.13'}
+  '@sveltejs/kit@3.7.0':
+    resolution: {integrity: sha512-b7RdZz/kVnJNUv1RmX1T1hCaiz9nZ0COPhIHmWS7RFTWhRJ0fV9QnqRU3pv+F65bO6fOhE8IRoBE0/8TazMdAg==}
+    engines: {node: '>=22.17'}
     hasBin: true
     peerDependencies:
       '@opentelemetry/api': ^1.0.0
-      '@sveltejs/vite-plugin-svelte': ^3.0.0 || ^4.0.0-next.1 || ^5.0.0 || ^6.0.0-next.0 || ^7.0.0
-      svelte: ^4.0.0 || ^5.0.0-next.0
-      typescript: ^5.3.3 || ^6.0.0
-      vite: ^5.0.3 || ^6.0.0 || ^7.0.0-beta.0 || ^8.0.0
+      '@sveltejs/vite-plugin-svelte': ^7.0.0
+      svelte: ^5.57.1
+      typescript: ^6.0.0 || ^7.1.0
+      vite: ^8.0.12
     peerDependenciesMeta:
       '@opentelemetry/api':
         optional: true
@@ -1059,9 +1069,6 @@ packages:
   '@types/chai@5.2.3':
     resolution: {integrity: sha512-Mw558oeA9fFbv65/y4mHtXDs9bPnFMZAL/jxdPFUpOHHIXX91mcgEHbS5Lahr+pwZFR8A7GQleRWeI6cGFC2UA==}
 
-  '@types/cookie@0.6.0':
-    resolution: {integrity: sha512-4Kh9a6B2bQciAhf7FSuMRRkUWecJgJu9nPnx3yzpsfXX/c50REIqpHY4C82bXP90qrLtXtkDxTZosYO3UpOwlA==}
-
   '@types/deep-eql@4.0.2':
     resolution: {integrity: sha512-c9h9dVVMigMPc4bwTvC5dxqtqJZwQPePsWjPlpSOnojbor6pGqdk541lfA7AqFQr5pB1BRdq0juY9db81BwyFw==}
 
@@ -1131,6 +1138,11 @@ packages:
   bcp-47@3.0.1:
     resolution: {integrity: sha512-yQfnwU37ZGoP8z+g4rKCp9JtsrFWlWxI3xJXo/M47HX5YBibBzFjlYUUho7gtaOdZ+mtEqEpbJbw68nI6WoKqA==}
 
+  cf@1.4.0:
+    resolution: {integrity: sha512-GTnhtXyZ8DxHu0Gm7Y1sR+Aqu40M8v1ywq1S6VYVAwMq4lx2+Sjqa7r/y89W63IOspZ25RwDqnE0j2/rv0Shxg==}
+    engines: {node: '>=22.19.0'}
+    hasBin: true
+
   chai@6.3.0:
     resolution: {integrity: sha512-XWAtwJ6OHO+tj0EKCs0Y2UamnyOxseZWltU4x2U2wh8g4AigdjwvtUjvLP2tqkA/avxHEtzxNaqGq/YGNwckKg==}
     engines: {node: '>=18'}
@@ -1152,13 +1164,13 @@ packages:
   cjs-module-lexer@1.2.3:
     resolution: {integrity: sha512-0TNiGstbQmCFwt4akjjBg5pLRTSyj/PkWQ1ZoO2zntmg9yLqSRxwEa4iCfQLGjqhiqBfOJa7W/E8wfGrTDmlZQ==}
 
-  cookie@0.6.0:
-    resolution: {integrity: sha512-U71cyTamuh1CRNCfpGY6to28lxvNwPG4Guz/EVjgf3Jmzv0vlDp1atT9eS5dDjMYHucpHbWns6Lwf3BKz6svdw==}
-    engines: {node: '>= 0.6'}
-
   cookie@1.1.1:
     resolution: {integrity: sha512-ei8Aos7ja0weRpFzJnEA9UHJ/7XQmqglbRwnf2ATjcB9Wq874VKH9kfjjirM6UhU2/E5fFYadylyhFldcqSidQ==}
     engines: {node: '>=18'}
+
+  cookie@2.0.2:
+    resolution: {integrity: sha512-SL0cVuEdETEp7pN0FuZb01toc3vnODEfVUCooxG1SJN0yIirh7JMb9X9bvfCFf0vzzbT68RdbKDHYTiWy7a7iw==}
+    engines: {node: '>=22'}
 
   data-urls@8.0.0:
     resolution: {integrity: sha512-JQUCCK+/CAGbGGx618PlFZMXH81Jtj7t73CHv9dd/zVWvxgGT2zLFRjnKb+Ng46GIwcy+f7f88qd4duqllK+WQ==}
@@ -1452,10 +1464,6 @@ packages:
     resolution: {integrity: sha512-GDhwkLfywWL2s6vEjyhri+eXmfH6j1L7JE27WhqLeYzoh/A3DBaYGEj2H/HFZCn/kMfim73FXxEJTw06WtxQwg==}
     engines: {node: '>= 14.18.0'}
 
-  regexparam@3.0.0:
-    resolution: {integrity: sha512-RSYAtP31mvYLkAHrOlh25pCNQ5hWnT106VukGaaFfuJrZFkGRX5GhUAdPqpSDXxOhA2c4akmRuplv1mRqnBn6Q==}
-    engines: {node: '>=8'}
-
   rolldown@1.6.0:
     resolution: {integrity: sha512-H0C5vEUKNnSf+RE2ZAx4VHMOX8taWVXwTaQTXVvluKxJyew/IBeyK+WzAIobk4CkV7RGkxb43SVnggpsk4O3MQ==}
     engines: {node: ^20.19.0 || >=22.12.0}
@@ -1473,9 +1481,6 @@ packages:
     resolution: {integrity: sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==}
     engines: {node: '>=10'}
     hasBin: true
-
-  set-cookie-parser@3.2.3:
-    resolution: {integrity: sha512-bDO7NdAkLprNt3BNl3LAh0oVnOS5+WspzxOxiboo7vRIyTqj2pvFmNWYEFynSGQgpJ+7yG/9nc/aSG20UDBUpg==}
 
   sharp@0.35.5:
     resolution: {integrity: sha512-Ywn4OnzGukp7CDMrp08RQ50YKmuwG47brZgIVPTvBaaAfQlRlygrRqSrxdCiL9M+LlzLBiJ68IR1QqvzHyjC7g==}
@@ -1557,11 +1562,6 @@ packages:
 
   tslib@2.9.1:
     resolution: {integrity: sha512-a4Ux9VKuIMHsOS7ENbEq6hK2ZGYIT27Rtl0E4eD9KqwxhKiQeMZE/9xb3IdYwWaSOyIBQLExhQgXDTYoiCxnWA==}
-
-  typescript@5.9.3:
-    resolution: {integrity: sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw==}
-    engines: {node: '>=14.17'}
-    hasBin: true
 
   typescript@6.0.3:
     resolution: {integrity: sha512-y2TvuxSZPDyQakkFRPZHKFm+KKVqIisdg9/CZwm9ftvKXLP8NRWj38/ODjNbr43SsoXqNuAisEf1GdCxqWcdBw==}
@@ -1707,10 +1707,6 @@ packages:
     engines: {node: '>=16'}
     hasBin: true
 
-  worktop@0.8.0-next.18:
-    resolution: {integrity: sha512-+TvsA6VAVoMC3XDKR5MoC/qlLqDixEfOBysDEKnPIPou/NvoPWCAuXHXMsswwlvmEuvX56lQjvELLyLuzTKvRw==}
-    engines: {node: '>=12'}
-
   wrangler@4.177.0:
     resolution: {integrity: sha512-VsIQ3DouDuQjOP2QoZJXFp4oSKqC0qT35qURLRTXcxlWQFx15ct70J+KyUCDxh1+oP8HeyKteG1qTH6o1fCpGA==}
     engines: {node: '>=22.19.0'}
@@ -1759,13 +1755,48 @@ snapshots:
 
   '@babel/runtime@7.29.7': {}
 
+  '@cloudflare/build-output-utils@1.0.5':
+    dependencies:
+      '@cloudflare/config': 1.3.1
+
+  '@cloudflare/config@1.3.1':
+    dependencies:
+      zod: 4.6.6
+
   '@cloudflare/kv-asset-handler@0.5.1': {}
+
+  '@cloudflare/runtime-types@1.0.8(@types/node@22.20.8)':
+    dependencies:
+      miniflare: 5.20261217.1(@types/node@22.20.8)
+      workerd: 1.20261217.1
+    transitivePeerDependencies:
+      - '@types/node'
+      - bufferutil
+      - kerberos
+      - utf-8-validate
 
   '@cloudflare/unenv-preset@2.16.2(unenv@2.0.0-rc.24)(workerd@1.20261217.1)':
     dependencies:
       unenv: 2.0.0-rc.24
     optionalDependencies:
       workerd: 1.20261217.1
+
+  '@cloudflare/vite-plugin@2.2.3(@types/node@22.20.8)(vite@8.4.6(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0))(workerd@1.20261217.1)':
+    dependencies:
+      '@cloudflare/build-output-utils': 1.0.5
+      '@cloudflare/config': 1.3.1
+      '@cloudflare/runtime-types': 1.0.8(@types/node@22.20.8)
+      '@cloudflare/unenv-preset': 2.16.2(unenv@2.0.0-rc.24)(workerd@1.20261217.1)
+      miniflare: 5.20261217.1(@types/node@22.20.8)
+      unenv: 2.0.0-rc.24
+      vite: 8.4.6(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)
+      ws: 8.23.4
+    transitivePeerDependencies:
+      - '@types/node'
+      - bufferutil
+      - kerberos
+      - utf-8-validate
+      - workerd
 
   '@cloudflare/vitest-plugin@1.13.2(@types/node@26.6.12)(vitest@5.1.2(@types/node@26.6.12)(jsdom@31.3.0)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)))':
     dependencies:
@@ -1794,8 +1825,6 @@ snapshots:
 
   '@cloudflare/workerd-windows-64@1.20261217.1':
     optional: true
-
-  '@cloudflare/workers-types@4.20260702.1': {}
 
   '@cloudflare/workers-types@5.20261217.1': {}
 
@@ -2120,27 +2149,35 @@ snapshots:
     dependencies:
       acorn: 8.18.0
 
-  '@sveltejs/adapter-cloudflare@7.2.10(@sveltejs/kit@2.70.4(@sveltejs/vite-plugin-svelte@7.4.0(svelte@5.63.0)(vite@8.4.6(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)))(svelte@5.63.0)(typescript@6.0.3)(vite@8.4.6(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)))(wrangler@4.177.0(@types/node@22.20.8)(vitest@5.1.2(@types/node@22.20.8)(jsdom@31.3.0)(vite@8.4.6(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0))))':
+  '@sveltejs/adapter-cloudflare@10.1.0(@sveltejs/kit@3.7.0(@sveltejs/vite-plugin-svelte@7.4.0(svelte@5.63.0)(vite@8.4.6(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)))(svelte@5.63.0)(typescript@6.0.3)(vite@8.4.6(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)))(@types/node@22.20.8)(vite@8.4.6(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0))(vitest@5.1.2(@types/node@22.20.8)(jsdom@31.3.0)(vite@8.4.6(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)))(workerd@1.20261217.1)':
     dependencies:
-      '@cloudflare/workers-types': 4.20260702.1
-      '@sveltejs/kit': 2.70.4(@sveltejs/vite-plugin-svelte@7.4.0(svelte@5.63.0)(vite@8.4.6(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)))(svelte@5.63.0)(typescript@6.0.3)(vite@8.4.6(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0))
-      worktop: 0.8.0-next.18
+      '@cloudflare/build-output-utils': 1.0.5
+      '@cloudflare/config': 1.3.1
+      '@cloudflare/vite-plugin': 2.2.3(@types/node@22.20.8)(vite@8.4.6(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0))(workerd@1.20261217.1)
+      '@rolldown/pluginutils': 1.1.2
+      '@sveltejs/kit': 3.7.0(@sveltejs/vite-plugin-svelte@7.4.0(svelte@5.63.0)(vite@8.4.6(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)))(svelte@5.63.0)(typescript@6.0.3)(vite@8.4.6(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0))
+      magic-string: 1.5.2
       wrangler: 4.177.0(@types/node@22.20.8)(vitest@5.1.2(@types/node@22.20.8)(jsdom@31.3.0)(vite@8.4.6(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)))
+    transitivePeerDependencies:
+      - '@types/node'
+      - bufferutil
+      - kerberos
+      - utf-8-validate
+      - vite
+      - vitest
+      - workerd
 
-  '@sveltejs/kit@2.70.4(@sveltejs/vite-plugin-svelte@7.4.0(svelte@5.63.0)(vite@8.4.6(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)))(svelte@5.63.0)(typescript@6.0.3)(vite@8.4.6(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0))':
+  '@sveltejs/kit@3.7.0(@sveltejs/vite-plugin-svelte@7.4.0(svelte@5.63.0)(vite@8.4.6(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)))(svelte@5.63.0)(typescript@6.0.3)(vite@8.4.6(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0))':
     dependencies:
+      '@jridgewell/trace-mapping': 0.3.31
+      '@rolldown/pluginutils': 1.1.2
       '@standard-schema/spec': 1.1.0
-      '@sveltejs/acorn-typescript': 1.0.13(acorn@8.18.0)
       '@sveltejs/vite-plugin-svelte': 7.4.0(svelte@5.63.0)(vite@8.4.6(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0))
-      '@types/cookie': 0.6.0
-      acorn: 8.18.0
-      cookie: 0.6.0
+      cookie: 2.0.2
       devalue: 5.9.4
       esm-env: 1.2.2
-      kleur: 4.1.5
-      magic-string: 0.30.21
+      magic-string: 1.5.2
       mrmime: 2.0.1
-      set-cookie-parser: 3.2.3
       sirv: 3.0.2
       svelte: 5.63.0
       vite: 8.4.6(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)
@@ -2255,8 +2292,6 @@ snapshots:
       '@types/deep-eql': 4.0.2
       assertion-error: 2.0.1
 
-  '@types/cookie@0.6.0': {}
-
   '@types/deep-eql@4.0.2': {}
 
   '@types/estree@1.0.11': {}
@@ -2324,6 +2359,18 @@ snapshots:
       is-alphanumerical: 2.0.1
       is-decimal: 2.0.1
 
+  cf@1.4.0(@types/node@22.20.8):
+    dependencies:
+      '@cloudflare/build-output-utils': 1.0.5
+      '@cloudflare/config': 1.3.1
+      '@cloudflare/runtime-types': 1.0.8(@types/node@22.20.8)
+      miniflare: 5.20261217.1(@types/node@22.20.8)
+    transitivePeerDependencies:
+      - '@types/node'
+      - bufferutil
+      - kerberos
+      - utf-8-validate
+
   chai@6.3.0: {}
 
   chalk@5.3.0: {}
@@ -2338,9 +2385,9 @@ snapshots:
 
   cjs-module-lexer@1.2.3: {}
 
-  cookie@0.6.0: {}
-
   cookie@1.1.1: {}
+
+  cookie@2.0.2: {}
 
   data-urls@8.0.0:
     dependencies:
@@ -2621,8 +2668,6 @@ snapshots:
 
   readdirp@4.1.2: {}
 
-  regexparam@3.0.0: {}
-
   rolldown@1.6.0:
     dependencies:
       '@oxc-project/types': 0.164.0
@@ -2654,8 +2699,6 @@ snapshots:
       xmlchars: 2.2.0
 
   semver@7.8.6: {}
-
-  set-cookie-parser@3.2.3: {}
 
   sharp@0.35.5(@types/node@22.20.8):
     dependencies:
@@ -2737,19 +2780,6 @@ snapshots:
 
   supports-color@10.2.2: {}
 
-  svelte-check@4.8.2(picomatch@4.0.7)(svelte@5.63.0)(typescript@5.9.3):
-    dependencies:
-      '@jridgewell/trace-mapping': 0.3.31
-      '@sveltejs/load-config': 0.2.4
-      chokidar: 4.0.3
-      fdir: 6.5.0(picomatch@4.0.7)
-      picocolors: 1.1.1
-      sade: 1.8.1
-      svelte: 5.63.0
-      typescript: 5.9.3
-    transitivePeerDependencies:
-      - picomatch
-
   svelte-check@4.8.2(picomatch@4.0.7)(svelte@5.63.0)(typescript@6.0.3):
     dependencies:
       '@jridgewell/trace-mapping': 0.3.31
@@ -2814,8 +2844,6 @@ snapshots:
   tslib@2.9.1:
     optional: true
 
-  typescript@5.9.3: {}
-
   typescript@6.0.3: {}
 
   undici-types@6.21.0: {}
@@ -2828,10 +2856,6 @@ snapshots:
   unenv@2.0.0-rc.24:
     dependencies:
       pathe: 2.0.3
-
-  valibot@1.6.0(typescript@5.9.3):
-    optionalDependencies:
-      typescript: 5.9.3
 
   valibot@1.6.0(typescript@6.0.3):
     optionalDependencies:
@@ -2938,11 +2962,6 @@ snapshots:
       '@cloudflare/workerd-linux-64': 1.20261217.1
       '@cloudflare/workerd-linux-arm64': 1.20261217.1
       '@cloudflare/workerd-windows-64': 1.20261217.1
-
-  worktop@0.8.0-next.18:
-    dependencies:
-      mrmime: 2.0.1
-      regexparam: 3.0.0
 
   wrangler@4.177.0(@types/node@22.20.8)(vitest@5.1.2(@types/node@22.20.8)(jsdom@31.3.0)(vite@8.4.6(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0))):
     dependencies:

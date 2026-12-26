@@ -10,7 +10,7 @@ import PlayPage from "../src/routes/play/[gameId]/+page.svelte";
 
 const START = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
 
-vi.mock("$lib/play/game-controller.svelte", () => ({
+vi.mock("../src/lib/play/game-controller.svelte.ts", () => ({
   toOpponentLevel: (value: number) => value,
   createGameController: () => ({
     status: "playing",

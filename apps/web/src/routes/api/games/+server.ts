@@ -2,6 +2,7 @@
 // Durable Object and D1 writes for games/moves/judgments). This is the other place a guest
 // identity is minted (F03, alongside POST /auth/request), behind an IP rate limit in front of
 // any D1 write.
+import { env } from "cloudflare:workers";
 import { error, json } from "@sveltejs/kit";
 import * as v from "valibot";
 import { GameConfigSchema } from "@game-coach/contracts/session-rpc";
@@ -13,12 +14,10 @@ import { isIpRateLimited } from "../../../lib/server/rate-limit.ts";
 import { asSessionRpc, sessionRpcErrorStatus } from "../../../lib/server/session-rpc-client.ts";
 import type { RequestHandler } from "./$types";
 
-export const POST: RequestHandler = async ({ request, platform, locals, cookies, getClientAddress }) => {
-	if (!platform) error(500, "platform unavailable");
-
+export const POST: RequestHandler = async ({ request, locals, cookies, getClientAddress }) => {
 	if (!isJsonContentType(request)) error(400, "expected application/json");
 
-	if (await isIpRateLimited(platform.env.RATE_LIMITER, getClientAddress())) {
+	if (await isIpRateLimited(env.RATE_LIMITER, getClientAddress())) {
 		error(429, "rate limited");
 	}
 
@@ -32,12 +31,12 @@ export const POST: RequestHandler = async ({ request, platform, locals, cookies,
 	let playerId: string;
 	try {
 		playerId = await ensureGuestPlayer(
-			platform.env.DB,
-			platform.env.SESSION_SECRET,
+			env.DB,
+			env.SESSION_SECRET,
 			cookies,
 			locals,
 			Date.now(),
-			platform.env.GUEST_MINT_DAILY_CAP,
+			env.GUEST_MINT_DAILY_CAP,
 		);
 	} catch (err) {
 		// B03: the global daily guest-mint cap is exhausted. Fail closed with a controlled 503,
@@ -46,7 +45,7 @@ export const POST: RequestHandler = async ({ request, platform, locals, cookies,
 		throw err;
 	}
 
-	const session = asSessionRpc(platform.env.SESSION);
+	const session = asSessionRpc(env.SESSION);
 	const result = await session.createGame(playerId, parsed.output);
 	if (!result.ok) error(sessionRpcErrorStatus(result.error), result.error);
 

@@ -309,7 +309,7 @@ export const peekMagicLinkToken = async (db: D1Like, token: string, now: number)
 
 // Bounded, best-effort retention cleanup (F13): deletes at most `limit` expired rows per table
 // per call. Meant to be invoked opportunistically (a small fraction of requests) via
-// `platform.ctx.waitUntil` so it never adds latency to the response it rides in on. Uses a
+// `waitUntil` (cloudflare:workers) so it never adds latency to the response it rides in on. Uses a
 // subquery + LIMIT (portable SQLite, not the DELETE ... LIMIT compile-time extension) so it
 // behaves identically against D1 and the node:sqlite test adapter.
 export const cleanupExpiredAuthRows = async (db: D1Like, now: number, limit = 50): Promise<void> => {

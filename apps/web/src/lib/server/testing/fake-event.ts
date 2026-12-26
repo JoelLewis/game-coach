@@ -3,6 +3,7 @@
 // (`Parameters<typeof POST>[0]`); this file only needs to be structurally close enough for
 // the handful of RequestEvent members our routes actually read.
 import { isHttpError, isRedirect, type Cookies } from "@sveltejs/kit";
+import { setFakeWorker } from "./fake-cloudflare-workers.ts";
 
 export const createFakeCookies = (initial: Record<string, string> = {}): Cookies => {
 	const store = new Map<string, string>(Object.entries(initial));
@@ -24,6 +25,8 @@ export type FakeEventOptions = {
 	url: string;
 	headers?: Record<string, string>;
 	jsonBody?: unknown;
+	// `{ env, ctx: { waitUntil } }`: what `cloudflare:workers` exposes while this event is
+	// handled. It is not put on the event (adapter-cloudflare 10 has no `event.platform`).
 	platform?: unknown;
 	locals?: unknown;
 	params?: Record<string, string>;
@@ -31,6 +34,8 @@ export type FakeEventOptions = {
 };
 
 export const createFakeEvent = (options: FakeEventOptions): Record<string, unknown> => {
+	setFakeWorker((options.platform ?? {}) as Parameters<typeof setFakeWorker>[0]);
+
 	const headers = new Headers(options.headers ?? {});
 	const hasBody = options.jsonBody !== undefined;
 	if (hasBody && !headers.has("content-type")) headers.set("content-type", "application/json");
@@ -45,7 +50,6 @@ export const createFakeEvent = (options: FakeEventOptions): Record<string, unkno
 		request,
 		url: new URL(options.url),
 		params: options.params ?? {},
-		platform: options.platform,
 		locals: options.locals ?? {},
 		cookies: options.cookies ?? createFakeCookies(),
 		route: { id: null },

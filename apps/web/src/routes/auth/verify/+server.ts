@@ -5,6 +5,7 @@
 // that reads the fragment client-side and POSTs it here from the same origin (F05). That also
 // means SvelteKit's auto-generated HEAD (which would otherwise proxy to a GET handler) can't
 // consume anything either, since there's no GET handler here to proxy to.
+import { env } from "cloudflare:workers";
 import { json } from "@sveltejs/kit";
 import * as v from "valibot";
 import { SESSION_COOKIE } from "@game-coach/contracts/ws-protocol";
@@ -25,11 +26,10 @@ const fail = (status: number, error: string) => applyAuthResponseHeaders(json({ 
 // supplying the expected Origin could reach token-consumption parsing without ever holding a
 // session or a valid token. The IP limiter now sits in front of this route (and its sibling
 // preview endpoint) exactly like the two guest-minting POSTs already had.
-export const POST: RequestHandler = async ({ request, platform, cookies, getClientAddress }) => {
-	if (!platform) return fail(500, "platform_unavailable");
+export const POST: RequestHandler = async ({ request, cookies, getClientAddress }) => {
 	if (!isJsonContentType(request)) return fail(400, "expected application/json");
 
-	if (await isIpRateLimited(platform.env.RATE_LIMITER, getClientAddress())) return fail(429, "rate_limited");
+	if (await isIpRateLimited(env.RATE_LIMITER, getClientAddress())) return fail(429, "rate_limited");
 
 	// B06: a streamed byte cap runs before any JSON parsing, independent of Content-Length.
 	const bodyResult = await readJsonBody(request);
@@ -38,19 +38,19 @@ export const POST: RequestHandler = async ({ request, platform, cookies, getClie
 	if (!parsed.success) return fail(400, "invalid_body");
 
 	const now = Date.now();
-	const db = platform.env.DB;
+	const db = env.DB;
 
 	// Never log `token` or the request body: the token is a bearer credential.
 	const consumed = await consumeMagicLinkToken(db, parsed.output.token, now);
 	if (!consumed) return fail(400, "expired_or_invalid");
 
 	const rawCookie = cookies.get(SESSION_COOKIE);
-	const viewerSessionId = rawCookie ? await verifySessionCookie(rawCookie, platform.env.SESSION_SECRET) : null;
+	const viewerSessionId = rawCookie ? await verifySessionCookie(rawCookie, env.SESSION_SECRET) : null;
 	const viewerSessionIdHash = viewerSessionId ? await sha256Hex(viewerSessionId) : null;
 
 	try {
 		const outcome = await completeVerification(db, consumed, viewerSessionIdHash, now);
-		await setSessionCookie(cookies, outcome.sessionId, platform.env.SESSION_SECRET);
+		await setSessionCookie(cookies, outcome.sessionId, env.SESSION_SECRET);
 		return applyAuthResponseHeaders(json({ ok: true }, { status: 200 }));
 	} catch (err) {
 		// F08: never let this escape as an unhandled 500. The token is already consumed (single

@@ -8,10 +8,8 @@ declare global {
 			playerId: string | null;
 			playerKind: 'guest' | 'account' | null;
 		}
-		interface Platform {
-			env: Env;
-			ctx: ExecutionContext;
-		}
+		// No `Platform`: adapter-cloudflare 10 does not set `event.platform`. Bindings and
+		// `waitUntil` are imported from `cloudflare:workers` (typed by `cf workers types`).
 	}
 }
 

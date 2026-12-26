@@ -1,16 +1,17 @@
-// `wrangler types` (src/worker-configuration.d.ts) only generates types for `vars` and
-// bindings declared in wrangler.jsonc. SESSION_SECRET is a secret (shared with
-// gamecoach-session; see wrangler.jsonc's comment above the `services` block) and so is never
-// visible there. Declare it here instead, merging into the same global `Env` interface.
+// `cf workers types` (.cloudflare/types/index.d.ts) only generates types for what
+// cloudflare.config.ts declares.
 //
-// ALLOW_MISSING_RATE_LIMITER (B03) is likewise never declared in wrangler.jsonc on purpose: it's
-// a local-dev-only escape hatch (set in a gitignored `.dev.vars`, or by a test), never a value a
-// deployed environment should carry, so it doesn't belong in the config every deploy shares.
+// ALLOW_MISSING_RATE_LIMITER (B03) is never declared there on purpose: it's a local-dev-only
+// escape hatch (set in a gitignored `.dev.vars`, or by a test), never a value a deployed
+// environment should carry, so it doesn't belong in the config every deploy shares. Declare it
+// here instead, merging into the `Cloudflare.Env` interface that `cloudflare:workers`' `env`
+// is typed with.
 export {};
 
 declare global {
-	interface Env {
-		SESSION_SECRET: string;
-		ALLOW_MISSING_RATE_LIMITER?: string;
+	namespace Cloudflare {
+		interface Env {
+			ALLOW_MISSING_RATE_LIMITER?: string;
+		}
 	}
 }

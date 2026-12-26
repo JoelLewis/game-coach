@@ -17,6 +17,6 @@
     "spike:bench": "pnpm --filter @game-coach/spike-jev bench"
   },
   "devDependencies": {
-    "typescript": "^5.7.0"
+    "typescript": "^6.0.3"
   }
 }

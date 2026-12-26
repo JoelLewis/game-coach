@@ -7,22 +7,25 @@ const here = (path: string): string => fileURLToPath(new URL(path, import.meta.u
 
 // Two populations, two environments:
 // - server code is tested next to its source under src/, in Node (crypto.subtle, node:sqlite),
-//   through the real vite.config.ts so SvelteKit's $app/* and $lib aliases resolve;
+//   through the real vite.config.ts so SvelteKit's $app/* modules resolve;
 // - the play UI is tested under test/ in jsdom, needing only the Svelte plugin for
-//   `.svelte.ts` rune modules. Route components import `$lib` and `$app/*`, so those are
-//   aliased here: `$lib` to the real directory, `$app/*` to small stand-ins.
+//   `.svelte.ts` rune modules. Route components import `$app/*`, so those are aliased here to
+//   small stand-ins (`#lib/*` is a package.json subpath import and needs nothing).
 export default defineConfig({
   test: {
     projects: [
       {
         extends: "./vite.config.ts",
+        // Handlers read bindings from `cloudflare:workers`, which only exists in workerd.
+        resolve: {
+          alias: { "cloudflare:workers": here("./src/lib/server/testing/fake-cloudflare-workers.ts") },
+        },
         test: { name: "server", environment: "node", include: ["src/**/*.test.ts"] },
       },
       {
         plugins: [svelte({ compilerOptions: { runes: true } }), svelteTesting()],
         resolve: {
           alias: {
-            $lib: here("./src/lib"),
             "$app/state": here("./test/support/kit/app-state.ts"),
             "$app/navigation": here("./test/support/kit/app-navigation.ts"),
           },
