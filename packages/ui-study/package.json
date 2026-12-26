@@ -15,7 +15,7 @@
   },
   "dependencies": {
     "@game-coach/contracts": "workspace:*",
-    "@lichess-org/chessground": "^9.1.1",
+    "@lichess-org/chessground": "^10.5.0",
     "svelte": "^5.57.1"
   },
   "devDependencies": {
