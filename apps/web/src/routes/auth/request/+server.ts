@@ -2,6 +2,7 @@
 // request was throttled: none of those are distinguishable from the outside (F07). This is one
 // of the two places a guest identity is minted (F03), and it sits behind an IP rate limit in
 // front of any D1 write (also F03).
+import { env, waitUntil } from "cloudflare:workers";
 import { error, json } from "@sveltejs/kit";
 import * as v from "valibot";
 import { readJsonBody } from "../../../lib/server/http-body.ts";
@@ -23,12 +24,10 @@ const ACCEPTED_BODY = { accepted: true } as const;
 // every one, via `ctx.waitUntil` so it never adds latency to this response.
 const CLEANUP_PROBABILITY = 0.05;
 
-export const POST: RequestHandler = async ({ request, platform, locals, cookies, getClientAddress }) => {
-	if (!platform) error(500, "platform unavailable");
-
+export const POST: RequestHandler = async ({ request, locals, cookies, getClientAddress }) => {
 	if (!isJsonContentType(request)) error(400, "expected application/json");
 
-	if (await isIpRateLimited(platform.env.RATE_LIMITER, getClientAddress())) {
+	if (await isIpRateLimited(env.RATE_LIMITER, getClientAddress())) {
 		return applyAuthResponseHeaders(json({ error: "rate_limited" }, { status: 429 }));
 	}
 
@@ -41,10 +40,10 @@ export const POST: RequestHandler = async ({ request, platform, locals, cookies,
 	const { email } = parsed.output;
 
 	const now = Date.now();
-	const db = platform.env.DB;
+	const db = env.DB;
 	let guestPlayerId: string;
 	try {
-		guestPlayerId = await ensureGuestPlayer(db, platform.env.SESSION_SECRET, cookies, locals, now, platform.env.GUEST_MINT_DAILY_CAP);
+		guestPlayerId = await ensureGuestPlayer(db, env.SESSION_SECRET, cookies, locals, now, env.GUEST_MINT_DAILY_CAP);
 	} catch (err) {
 		// B03: the global daily guest-mint cap is exhausted. Fail closed with a controlled 503,
 		// before any per-email token write.
@@ -54,20 +53,20 @@ export const POST: RequestHandler = async ({ request, platform, locals, cookies,
 	const result = await createMagicLinkToken(db, email, guestPlayerId, now);
 
 	if (result.ok) {
-		const verifyUrl = `${platform.env.APP_ORIGIN}/auth/verify#token=${encodeURIComponent(result.token)}`;
+		const verifyUrl = `${env.APP_ORIGIN}/auth/verify#token=${encodeURIComponent(result.token)}`;
 		const { subject, text, html } = buildMagicLinkEmail(verifyUrl);
 		// F07: send via waitUntil, never awaited, so the response timing and body are identical
 		// whether the token was created or the request was throttled, and a delivery failure
 		// never surfaces here. Never log the address or the token.
-		platform.ctx.waitUntil(
-			platform.env.EMAIL.send({ to: email, from: platform.env.EMAIL_FROM, subject, text, html }).catch(() => {
+		waitUntil(
+			env.EMAIL.send({ to: email, from: env.EMAIL_FROM, subject, text, html }).catch(() => {
 				console.error("magic-link email delivery failed");
 			}),
 		);
 	}
 
 	if (Math.random() < CLEANUP_PROBABILITY) {
-		platform.ctx.waitUntil(cleanupExpiredAuthRows(db, now));
+		waitUntil(cleanupExpiredAuthRows(db, now));
 	}
 
 	// Same response whether the token was created, the email is unknown, or the request was

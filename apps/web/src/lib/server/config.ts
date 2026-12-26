@@ -18,7 +18,7 @@ export type ConfigEnv = {
 	// setup. It is now required in every environment except one that explicitly opts out --
 	// exactly like SESSION_SECRET/APP_ORIGIN above, checked before any identity read or write.
 	RATE_LIMITER?: unknown;
-	// Set only in local `.dev.vars` (gitignored, never in wrangler.jsonc) or in tests that
+	// Set only in local `.dev.vars` (gitignored, never in cloudflare.config.ts) or in tests that
 	// deliberately exercise the no-limiter path. Any other value (including unset) does not
 	// opt out.
 	ALLOW_MISSING_RATE_LIMITER?: string;

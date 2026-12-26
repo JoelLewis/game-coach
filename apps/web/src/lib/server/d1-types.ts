@@ -1,5 +1,5 @@
 // The subset of the D1 API players.ts uses: prepare().bind().first()/run()/all(), and batch().
-// `platform.env.DB` (a real D1Database, from wrangler's generated types) satisfies this shape
+// `env.DB` (a real D1Database, from the generated Worker types) satisfies this shape
 // structurally, and so does the node:sqlite adapter in ./testing/sqlite-d1.ts used by tests.
 // Keeping this narrow (rather than depending on the ambient D1Database class directly) is what
 // lets a plain object stand in for D1 in tests without reimplementing methods we never call.

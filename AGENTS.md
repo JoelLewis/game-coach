@@ -33,7 +33,9 @@ A task owns exactly the directories named in its brief. Do not touch others.
 - Jev answers are not deterministic (about ±0.1 on a score). Never assert exact values; gate on probability mass (`scoreMassAtLeast`), not raw `confidence`. See `docs/m0-result.md`.
 - Svelte 5 runes, Tailwind 4, tokens from `packages/ui-study`.
 - Rust: edition 2024, `cargo fmt`, clippy clean, `thiserror` for library errors.
-- Workers: `wrangler.jsonc`, Web Standard APIs only, run `wrangler types` after config changes.
+- Workers: Web Standard APIs only. `apps/session` and `apps/spike-jev` use `wrangler.jsonc` (run `wrangler types` after config changes). `apps/web` is SvelteKit 3 on adapter-cloudflare 10, which reads `cloudflare.config.ts` (not `wrangler.jsonc`) and deploys with `cf deploy`; its types come from `cf workers types` (part of `pnpm typecheck`).
+- `apps/web` server code gets bindings from `import { env, waitUntil } from "cloudflare:workers"`. There is no `event.platform`. Tests alias that module to `src/lib/server/testing/fake-cloudflare-workers.ts`.
+- `apps/web` imports: `#lib/*` (package.json `imports`) for components and assets, relative `.ts` paths for TypeScript modules. `$lib` no longer exists.
 - TDD: write the failing test first. `pnpm typecheck && pnpm test` and `cargo test` must pass before a PR.
 - pnpm 11 blocks dependency build scripts; new ones need an `allowBuilds` entry in `pnpm-workspace.yaml`.
 - License is GPL-3.0-only (chessground, shakmaty, Stockfish). Do not add dependencies with incompatible licenses.
@@ -46,5 +48,17 @@ pnpm test               # all workspaces
 cargo test              # Rust
 pnpm spike:bench        # M0 probe; needs SPIKE_URL and BENCH_TOKEN
 pnpm --filter @game-coach/web build   # vite build (web); deploy scripts exist per app, run only on request
+pnpm --filter @game-coach/web exec cf deploy --dry-run   # build + list bindings, uploads nothing
+pnpm --filter @game-coach/web run deploy                 # copy engine + cf deploy (production); only on request
 cargo fmt --all -- --check && cargo clippy --workspace --all-targets -- -D warnings   # CI Rust gates
 ```
+
+## Running the web app locally
+Everything below is local only (local D1, Durable Objects, email simulator). Both apps need a gitignored `.dev.vars` with the same `SESSION_SECRET` (32+ bytes); the session's also needs `APP_ORIGIN=<browser origin>`.
+
+- **Session Worker:** from `apps/session`, `pnpm exec wrangler dev --port 8787 --persist-to ../web/.cloudflare/state`. Sharing the web app's state directory gives both the same local D1. Apply migrations to it once with `wrangler d1 migrations apply gamecoach --local --persist-to ../web/.cloudflare/state` from `apps/session`.
+- **Web, built preview (use this to play a game):** `APP_ORIGIN=<browser origin> pnpm exec vite build --mode preview`, then `pnpm exec vite preview --mode preview`. The browser must reach `/ws/*` on the same origin, so put a reverse proxy in front that sends `/ws/*` to 8787 and the rest to the preview port, and use the proxy's origin as `APP_ORIGIN`.
+- **Web, `pnpm --filter @game-coach/web dev`:** pages, `/api` and the socket work (`/ws` is proxied to 8787; `APP_ORIGIN` defaults to `http://localhost:5173`; the script loads `.dev.vars`). The Stockfish worker does not reply there, most likely because `vite dev` serves `static/engine/*` without the `_headers` COEP header.
+- `APP_ORIGIN` must equal the browser's origin or `hooks.server.ts` rejects POSTs. `cloudflare.config.ts` only honours the override outside "production" mode; `vite build` and `cf deploy` always use the production origin.
+- wrangler and the Cloudflare Vite plugin (used by `vite preview`) keep their dev registries in different directories, so the `SESSION` service binding only resolves if both processes are started with the same `CLOUDFLARE_DEV_REGISTRY_PATH`.
+- Email uses the local simulator (message files under `apps/web/.cloudflare/tmp/email`). `REMOTE_EMAIL=1` sends real mail and needs a Cloudflare login.

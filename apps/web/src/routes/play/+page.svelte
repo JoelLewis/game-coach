@@ -2,7 +2,7 @@
 	import { goto } from '$app/navigation';
 	import type { CoachMode } from '@game-coach/contracts/decision';
 	import type { GameConfig } from '@game-coach/contracts/session-rpc';
-	import { STANDARD_START_FEN, type Side } from '$lib/play/game-controller.svelte';
+	import { STANDARD_START_FEN, type Side } from '../../lib/play/game-controller.svelte.ts';
 
 	const LEVEL_LABELS: Record<number, string> = {
 		1: 'Learning',

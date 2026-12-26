@@ -14,6 +14,7 @@
 //     wider set of accounts;
 //   - gives an unknown/expired/already-used token the exact same generic failure shape POST
 //     /auth/verify already does, so this endpoint can't be used to distinguish those cases either.
+import { env } from "cloudflare:workers";
 import { json } from "@sveltejs/kit";
 import * as v from "valibot";
 import { SESSION_COOKIE } from "@game-coach/contracts/ws-protocol";
@@ -31,11 +32,10 @@ const PreviewBodySchema = v.object({ token: v.pipe(v.string(), v.minLength(1), v
 
 const fail = (status: number, error: string) => applyAuthResponseHeaders(json({ ok: false, error }, { status }));
 
-export const POST: RequestHandler = async ({ request, platform, cookies, getClientAddress }) => {
-	if (!platform) return fail(500, "platform_unavailable");
+export const POST: RequestHandler = async ({ request, cookies, getClientAddress }) => {
 	if (!isJsonContentType(request)) return fail(400, "expected application/json");
 
-	if (await isIpRateLimited(platform.env.RATE_LIMITER, getClientAddress())) return fail(429, "rate_limited");
+	if (await isIpRateLimited(env.RATE_LIMITER, getClientAddress())) return fail(429, "rate_limited");
 
 	// B06: a streamed byte cap runs before any JSON parsing, independent of Content-Length.
 	const bodyResult = await readJsonBody(request);
@@ -44,14 +44,14 @@ export const POST: RequestHandler = async ({ request, platform, cookies, getClie
 	if (!parsed.success) return fail(400, "invalid_body");
 
 	const now = Date.now();
-	const db = platform.env.DB;
+	const db = env.DB;
 
 	// Never log `token`: it's a bearer credential, exactly as in POST /auth/verify.
 	const peeked = await peekMagicLinkToken(db, parsed.output.token, now);
 	if (!peeked) return fail(400, "expired_or_invalid");
 
 	const rawCookie = cookies.get(SESSION_COOKIE);
-	const viewerSessionId = rawCookie ? await verifySessionCookie(rawCookie, platform.env.SESSION_SECRET) : null;
+	const viewerSessionId = rawCookie ? await verifySessionCookie(rawCookie, env.SESSION_SECRET) : null;
 	const viewer = viewerSessionId ? await getLiveSessionPlayer(db, await sha256Hex(viewerSessionId), now) : null;
 
 	// "Different account": the browser is currently signed in as an account, and confirming this

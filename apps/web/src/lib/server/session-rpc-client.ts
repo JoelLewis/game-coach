@@ -1,6 +1,6 @@
-// Typed wrapper around the SESSION service binding. wrangler.jsonc names the entrypoint
+// Typed wrapper around the SESSION service binding. cloudflare.config.ts names the entrypoint
 // (`gamecoach-session`'s `SessionEntrypoint`) but cross-Worker service bindings aren't typed
-// automatically by `wrangler types`, so the binding comes through as a generic `Service`. The
+// automatically by `cf workers types`, so the binding comes through as a generic `Service`. The
 // cast below documents the real contract instead: apps/session implements `SessionRpc`
 // (packages/contracts/src/session-rpc.ts) on that entrypoint.
 import type { SessionRpc, SessionRpcErrorCode } from "@game-coach/contracts/session-rpc";

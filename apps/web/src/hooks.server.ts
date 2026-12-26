@@ -4,8 +4,9 @@
 // enforces Origin on state-changing requests, validates required config, and guarantees the
 // baseline security headers on every response this hook produces, including its own errors
 // (F11) and its own controlled failure responses (F12).
-import type { Handle } from "@sveltejs/kit";
-import { building } from "$app/environment";
+import { env } from "cloudflare:workers";
+import type { Handle } from "@sveltejs/kit/hooks";
+import { building } from "$app/env";
 import { SESSION_COOKIE, SESSION_TTL_SECONDS } from "@game-coach/contracts/ws-protocol";
 import { validateEnvConfig } from "./lib/server/config.ts";
 import { verifySessionCookie } from "./lib/server/cookie.ts";
@@ -25,9 +26,10 @@ const decorate = (response: Response, isAuthRoute: boolean): Response => {
 // F11: the hook's own controlled failure responses (config/Origin rejections, and the outer
 // catch-all below) never go through `resolve()`, so they never get SvelteKit's own generated CSP
 // either. A response with no CSP at all is framable and can load/execute anything; lock these
-// down completely rather than leaving them bare. SvelteKit's own form-CSRF 403 (a different
-// failure, produced by its request pipeline before hooks even run) can't be decorated from here
-// at all -- this only ever covers responses this file itself builds.
+// down completely rather than leaving them bare. SvelteKit's own CSRF 403 (a different failure,
+// produced by its request pipeline before hooks even run; since SvelteKit 3 it also covers a
+// state-changing request with no Content-Type whose Origin is missing or foreign) can't be
+// decorated from here at all -- this only ever covers responses this file itself builds.
 const LOCKDOWN_CSP = "default-src 'none'; frame-ancestors 'none'";
 
 const fail = (status: number, message: string, isAuthRoute: boolean): Response => {
@@ -40,17 +42,9 @@ const handleInner: Handle = async ({ event, resolve }) => {
 	const isAuthRoute = event.url.pathname.startsWith("/auth/");
 
 	// SvelteKit executes hooks while analysing/prerendering the app at build time, when there
-	// is no real client and no platform bindings. Nothing here applies; just render.
+	// is no real client and no bindings (`cloudflare:workers` throws there). Nothing here
+	// applies; just render.
 	if (building) {
-		event.locals.playerId = null;
-		event.locals.playerKind = null;
-		return decorate(await resolve(event), isAuthRoute);
-	}
-
-	const platform = event.platform;
-	if (!platform) {
-		// Only possible outside `wrangler dev` / production (e.g. `vite dev` without the
-		// platform proxy). No bindings, so no identity; still serve the page.
 		event.locals.playerId = null;
 		event.locals.playerKind = null;
 		return decorate(await resolve(event), isAuthRoute);
@@ -59,17 +53,17 @@ const handleInner: Handle = async ({ event, resolve }) => {
 	// F12: validate required configuration BEFORE any identity read or write. A misconfigured
 	// deploy must fail the same, safe way for every request, not commit a guest/session and then
 	// blow up signing its cookie.
-	const configResult = validateEnvConfig(platform.env);
+	const configResult = validateEnvConfig(env);
 	if (!configResult.ok) return fail(503, "service unavailable", isAuthRoute);
 
 	// F04: Origin is required on every state-changing request regardless of Content-Type, before
 	// any identity read/write.
-	if (!isSameOriginRequest(event.request, platform.env.APP_ORIGIN)) {
+	if (!isSameOriginRequest(event.request, env.APP_ORIGIN)) {
 		return fail(403, "cross-site request blocked", isAuthRoute);
 	}
 
-	const db = platform.env.DB;
-	const secret = platform.env.SESSION_SECRET;
+	const db = env.DB;
+	const secret = env.SESSION_SECRET;
 	const now = Date.now();
 
 	const rawCookie = event.cookies.get(SESSION_COOKIE);

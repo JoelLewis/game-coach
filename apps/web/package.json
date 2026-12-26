@@ -4,35 +4,38 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite dev",
+    "dev": "node --env-file-if-exists=.dev.vars ./node_modules/vite/bin/vite.js dev",
     "build": "vite build",
     "preview": "vite preview",
     "prepare": "svelte-kit sync || echo ''",
-    "typecheck": "wrangler types ./src/worker-configuration.d.ts && svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+    "typecheck": "cf workers types && svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
     "test": "vitest run --passWithNoTests",
-    "deploy": "vite build && wrangler deploy",
-    "types": "wrangler types ./src/worker-configuration.d.ts",
+    "deploy": "node scripts/copy-engine.mjs && cf deploy",
+    "types": "cf workers types",
     "predev": "node scripts/copy-engine.mjs",
     "prebuild": "node scripts/copy-engine.mjs",
     "test:e2e": "playwright test",
     "copy-engine": "node scripts/copy-engine.mjs"
   },
+  "imports": {
+    "#lib/*": "./src/lib/*"
+  },
   "devDependencies": {
     "@playwright/test": "^1.66.1",
-    "@sveltejs/adapter-cloudflare": "^7.2.10",
-    "@sveltejs/kit": "^2.70.4",
+    "@sveltejs/adapter-cloudflare": "^10.1.0",
+    "@sveltejs/kit": "^3.7.0",
     "@sveltejs/vite-plugin-svelte": "^7.4.0",
     "@tailwindcss/vite": "^4.3.5",
     "@testing-library/svelte": "^5.3.1",
     "@types/node": "^22.20.8",
+    "cf": "^1.4.0",
     "jsdom": "^31.3.0",
     "svelte": "^5.57.1",
     "svelte-check": "^4.8.2",
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3",
     "vite": "^8.4.6",
-    "vitest": "^5.1.2",
-    "wrangler": "^4.177.0"
+    "vitest": "^5.1.2"
   },
   "license": "GPL-3.0-only",
   "dependencies": {

@@ -1,4 +1,4 @@
-// Thin wrapper around Cloudflare's Rate Limiting binding (`ratelimits` in wrangler.jsonc). This
+// Thin wrapper around Cloudflare's Rate Limiting binding (`bindings.rateLimit` in cloudflare.config.ts). This
 // is the edge/IP admission control F03 asked for in front of the two endpoints that write to D1
 // on behalf of a caller who might not have an identity yet (POST /auth/request, POST
 // /api/games): it bounds request volume from a single IP before any database work happens,
@@ -9,7 +9,7 @@
 // since it is a backstop, not the only control.
 export type RateLimiterBinding = { limit(options: { key: string }): Promise<{ success: boolean }> };
 
-// Local dev without `wrangler dev` (no platform proxy) and preview environments that haven't
+// Tests and preview environments that haven't
 // provisioned the binding yet have no rate limiter at all. Fail OPEN in that specific case only
 // (unlike missing APP_ORIGIN/SESSION_SECRET, which fail closed): the binding is defense in
 // depth, not the primary control, and its absence must not make local development or a fresh
