@@ -7,5 +7,5 @@
   "exports": { "./*": "./src/*.ts" },
   "scripts": { "typecheck": "tsc -p tsconfig.json", "test": "vitest run" },
   "dependencies": { "@game-coach/contracts": "workspace:*", "valibot": "^1.6.0" },
-  "devDependencies": { "@types/node": "^22.20.8", "typescript": "^5.7.0", "vitest": "^5.1.2" }
+  "devDependencies": { "@types/node": "^22.20.8", "typescript": "^7.1.2", "vitest": "^5.1.2" }
 }
