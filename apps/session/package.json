@@ -16,7 +16,7 @@
     "@game-coach/contracts": "workspace:*",
     "@game-coach/jev-client": "workspace:*",
     "@game-coach/templates-chess": "workspace:*",
-    "valibot": "^1.1.0"
+    "valibot": "^1.6.0"
   },
   "devDependencies": {
     "@cloudflare/vitest-plugin": "^1.13.2",

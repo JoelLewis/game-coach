@@ -18,17 +18,17 @@
     "copy-engine": "node scripts/copy-engine.mjs"
   },
   "devDependencies": {
-    "@playwright/test": "^1.63.0",
+    "@playwright/test": "^1.66.1",
     "@sveltejs/adapter-cloudflare": "^7.2.10",
     "@sveltejs/kit": "^2.70.4",
-    "@sveltejs/vite-plugin-svelte": "^7.1.2",
-    "@tailwindcss/vite": "^4.1.0",
+    "@sveltejs/vite-plugin-svelte": "^7.4.0",
+    "@tailwindcss/vite": "^4.3.5",
     "@testing-library/svelte": "^5.3.1",
     "@types/node": "^22.0.0",
     "jsdom": "^26.1.0",
     "svelte": "^5.57.1",
-    "svelte-check": "^4.6.0",
-    "tailwindcss": "^4.1.0",
+    "svelte-check": "^4.8.2",
+    "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3",
     "vite": "^8.4.6",
     "vitest": "^4.1.0",
@@ -40,7 +40,7 @@
     "@game-coach/chess-core": "workspace:*",
     "@game-coach/contracts": "workspace:*",
     "@game-coach/ui-study": "workspace:*",
-    "stockfish": "19.0.0",
-    "valibot": "^1.1.0"
+    "stockfish": "19.0.2",
+    "valibot": "^1.6.0"
   }
 }

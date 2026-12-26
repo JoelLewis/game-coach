@@ -16,7 +16,7 @@
   },
   "dependencies": {
     "@game-coach/contracts": "workspace:*",
-    "valibot": "^1.1.0"
+    "valibot": "^1.6.0"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
