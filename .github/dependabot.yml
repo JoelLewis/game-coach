@@ -4,13 +4,32 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    ignore:
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
     groups:
+      sveltekit:
+        patterns:
+          - "@sveltejs/kit"
+          - "@sveltejs/adapter-*"
+          - "@sveltejs/vite-plugin-svelte"
+          - "vite"
+          - "svelte"
+          - "typescript"
       minor-and-patch:
         update-types: [minor, patch]
+        exclude-patterns:
+          - "@sveltejs/*"
+          - "vite"
+          - "svelte"
+          - "typescript"
   - package-ecosystem: cargo
     directory: /
     schedule:
       interval: weekly
+    ignore:
+      - dependency-name: shakmaty
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
     groups:
       minor-and-patch:
         update-types: [minor, patch]
