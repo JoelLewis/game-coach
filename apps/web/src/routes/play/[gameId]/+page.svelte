@@ -101,10 +101,13 @@
 	let judgmentByPly = $state<Map<number, Severity>>(
 		new Map(gameState?.judgments.map((judgment) => [judgment.ply, judgment.severity as Severity]))
 	);
+	// Only `lastJudgment` may drive this effect. The map it writes is read with `untrack`:
+	// reading it as a dependency made every judgment re-run the effect on its own write until
+	// Svelte stopped it with `effect_update_depth_exceeded`.
 	$effect(() => {
 		const judgment = gameSocket.lastJudgment;
 		if (!judgment) return;
-		judgmentByPly = new Map(judgmentByPly).set(judgment.ply, judgment.severity as Severity);
+		judgmentByPly = new Map(untrack(() => judgmentByPly)).set(judgment.ply, judgment.severity as Severity);
 	});
 
 	let dismissedEventIds = $state<Set<string>>(new Set());

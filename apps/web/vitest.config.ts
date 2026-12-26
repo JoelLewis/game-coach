@@ -1,12 +1,16 @@
 import { svelte } from "@sveltejs/vite-plugin-svelte";
 import { svelteTesting } from "@testing-library/svelte/vite";
+import { fileURLToPath } from "node:url";
 import { defineConfig } from "vitest/config";
+
+const here = (path: string): string => fileURLToPath(new URL(path, import.meta.url));
 
 // Two populations, two environments:
 // - server code is tested next to its source under src/, in Node (crypto.subtle, node:sqlite),
 //   through the real vite.config.ts so SvelteKit's $app/* and $lib aliases resolve;
 // - the play UI is tested under test/ in jsdom, needing only the Svelte plugin for
-//   `.svelte.ts` rune modules.
+//   `.svelte.ts` rune modules. Route components import `$lib` and `$app/*`, so those are
+//   aliased here: `$lib` to the real directory, `$app/*` to small stand-ins.
 export default defineConfig({
   test: {
     projects: [
@@ -16,7 +20,21 @@ export default defineConfig({
       },
       {
         plugins: [svelte({ compilerOptions: { runes: true } }), svelteTesting()],
-        test: { name: "play", environment: "jsdom", include: ["test/**/*.test.ts"] },
+        resolve: {
+          alias: {
+            $lib: here("./src/lib"),
+            "$app/state": here("./test/support/kit/app-state.ts"),
+            "$app/navigation": here("./test/support/kit/app-navigation.ts"),
+          },
+        },
+        test: {
+          name: "play",
+          environment: "jsdom",
+          include: ["test/**/*.test.ts"],
+          // Chessboard.svelte imports chessground's CSS; Node can't load that unless Vite
+          // processes the package instead of externalising it.
+          server: { deps: { inline: [/@game-coach\/ui-study/, /@lichess-org\/chessground/] } },
+        },
       },
     ],
   },
